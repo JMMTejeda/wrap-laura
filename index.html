@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Nuestro Cielo Wrapped</title>
+<meta name="description" content="Jesús y Laura · Wrapped. Dale a START.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuestro Cielo Wrapped">
+<meta property="og:description" content="Jesús y Laura · Wrapped. Dale a START.">
+<meta property="og:image" content="https://jmmtejeda.github.io/wrap-laura/cover.png?v=202612061452">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jmmtejeda.github.io/wrap-laura/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1430">
+<link rel="icon" type="image/png" href="icon.png?v=202612061452">
+<link rel="apple-touch-icon" href="icon.png?v=202612061452">
+<style>
+  @font-face { font-family: "PS2P"; src: url("fonts/press-start-2p.woff2") format("woff2"); font-display: swap; }
+  :root { --g0:#0f380f; --g1:#306230; --g2:#8bac0f; --g3:#9bbc0f; --page:#0f1430; --bootbg:radial-gradient(ellipse at 50% 30%, #1d2560 0%, #0f1430 70%); --appbg:#0f1430; --shell:#ff8ccb; --shell2:#b8236f; --btn:#86d4ff; --btn2:#0f6aa6; --btntx:#0f1430; --label:#5c0f37; --hint:#fff2d9; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--page); overflow:hidden; }
+  body { font-family: "PS2P", ui-monospace, monospace; color:var(--g0); -webkit-tap-highlight-color: transparent; }
+  #app { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; background:var(--appbg); opacity:0; transition:opacity .35s steps(4); }
+  #app.on { opacity:1; }
+  #boot { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+          padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom)); cursor:pointer; user-select:none; -webkit-user-select:none;
+          background: var(--bootbg); }
+  #boot.off { animation: wipe .45s steps(6) forwards; }
+  @keyframes wipe { to { clip-path: inset(50% 0 50% 0); } }
+  .shell { width:min(92vw, 400px); background:var(--shell); border-radius:26px; padding:18px 18px 26px; box-shadow: 0 10px 0 var(--shell2), 0 18px 40px rgba(0,0,0,.5); position:relative; z-index:1; }
+  .bezel { background:#2d2a26; border-radius:14px; padding:18px 20px 22px; }
+  .bezel .led { display:flex; align-items:center; gap:6px; font-size:7px; color:#cfc6b8; margin:-6px 0 10px 2px; letter-spacing:1px; }
+  .bezel .led i { width:7px; height:7px; border-radius:50%; background:#3a3a46; display:inline-block; }
+  #boot.ready .led i { background:#7CFC00; box-shadow:0 0 6px #b6ff6a; }
+  .screen { background:var(--g3); border-radius:3px; padding:18px 12px 16px; text-align:center; box-shadow: inset 0 0 0 3px var(--g2), inset 0 0 18px rgba(15,56,15,.35); min-height:250px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+  .trophy { width:84px; height:84px; image-rendering:pixelated; animation: bob 1.2s steps(2) infinite; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  h1 { font-size: clamp(12px, 4.2vw, 16px); line-height:1.6; margin:0; color:var(--g0); text-transform:uppercase; }
+  .sub { font-size: 8px; line-height:1.8; color:var(--g1); margin:0; }
+  .press { font-size: 11px; color:var(--g0); animation: blink 1s steps(1) infinite; margin-top:4px; }
+  @keyframes blink { 50% { opacity:0; } }
+    .controls { display:flex; justify-content:space-between; align-items:center; margin-top:22px; padding:0 4px; }
+  .dpad { width:66px; height:66px; position:relative; }
+  .dpad::before, .dpad::after { content:""; position:absolute; background:#2d2a26; border-radius:3px; }
+  .dpad::before { left:22px; top:0; width:22px; height:66px; }
+  .dpad::after { top:22px; left:0; height:22px; width:66px; }
+  .ab { display:flex; gap:12px; }
+  .ab span { width:34px; height:34px; border-radius:50%; background:var(--btn); box-shadow: 0 3px 0 var(--btn2); color:var(--btntx); font-size:8px; display:flex; align-items:center; justify-content:center; }
+  .startsel { display:flex; justify-content:center; gap:18px; margin-top:18px; }
+  .startsel div { text-align:center; font-size:7px; color:var(--label); letter-spacing:1px; }
+  .startsel b { display:block; width:42px; height:11px; border-radius:6px; background:#2d2a26; margin:0 auto 6px; box-shadow: 0 2px 0 #000; }
+  #boot:active .startsel .st b { background:#000; }
+  .hint { font-size:8px; color:var(--hint); text-align:center; line-height:1.8; opacity:.9; position:relative; z-index:1; }
+  .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff2d9 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,#fff2d9 50%,transparent 51%),radial-gradient(3px 3px at 88% 64%,#ff8ccb 50%,transparent 51%),radial-gradient(2px 2px at 24% 82%,#86d4ff 50%,transparent 51%),radial-gradient(2px 2px at 60% 90%,#fff2d9 50%,transparent 51%),radial-gradient(2px 2px at 6% 55%,#fff2d9 50%,transparent 51%),radial-gradient(3px 3px at 45% 6%,#86d4ff 50%,transparent 51%),radial-gradient(2px 2px at 95% 35%,#fff2d9 50%,transparent 51%);animation:tw 3s steps(2) infinite} @keyframes tw{50%{opacity:.55}}
+  .err .press { animation:none; }
+  #mute { position:fixed; z-index:20; bottom: max(14px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); width:42px; height:42px; border-radius:50%;
+          border:2px solid var(--g3); background: rgba(15,56,15,.88); color:var(--g3); font: 14px/1 "PS2P", monospace; display:none; align-items:center; justify-content:center; cursor:pointer; padding:0;
+          box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  #mute.show { display:flex; }
+  #mute svg { width:20px; height:20px; image-rendering:pixelated; }
+  #mute:focus-visible { outline:3px solid #fff; }
+</style>
+</head>
+<body>
+<div id="boot" role="button" tabindex="0" aria-label="Pulsa para empezar">
+  <div class="stars"></div>
+  <div class="shell" aria-hidden="true">
+    <div class="bezel">
+      <div class="led"><i></i> POWER</div>
+      <div class="screen">
+        <svg class="trophy" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="1" height="1" fill="#0f380f"/><rect x="3" y="1" width="1" height="1" fill="#0f380f"/><rect x="4" y="1" width="1" height="1" fill="#0f380f"/><rect x="5" y="1" width="1" height="1" fill="#0f380f"/><rect x="10" y="1" width="1" height="1" fill="#0f380f"/><rect x="11" y="1" width="1" height="1" fill="#0f380f"/><rect x="12" y="1" width="1" height="1" fill="#0f380f"/><rect x="13" y="1" width="1" height="1" fill="#0f380f"/><rect x="1" y="2" width="1" height="1" fill="#0f380f"/><rect x="2" y="2" width="1" height="1" fill="#306230"/><rect x="3" y="2" width="1" height="1" fill="#306230"/><rect x="4" y="2" width="1" height="1" fill="#306230"/><rect x="5" y="2" width="1" height="1" fill="#306230"/><rect x="6" y="2" width="1" height="1" fill="#0f380f"/><rect x="9" y="2" width="1" height="1" fill="#0f380f"/><rect x="10" y="2" width="1" height="1" fill="#306230"/><rect x="11" y="2" width="1" height="1" fill="#306230"/><rect x="12" y="2" width="1" height="1" fill="#306230"/><rect x="13" y="2" width="1" height="1" fill="#306230"/><rect x="14" y="2" width="1" height="1" fill="#0f380f"/><rect x="0" y="3" width="1" height="1" fill="#0f380f"/><rect x="1" y="3" width="1" height="1" fill="#306230"/><rect x="2" y="3" width="1" height="1" fill="#8bac0f"/><rect x="3" y="3" width="1" height="1" fill="#8bac0f"/><rect x="4" y="3" width="1" height="1" fill="#306230"/><rect x="5" y="3" width="1" height="1" fill="#306230"/><rect x="6" y="3" width="1" height="1" fill="#306230"/><rect x="7" y="3" width="1" height="1" fill="#0f380f"/><rect x="8" y="3" width="1" height="1" fill="#0f380f"/><rect x="9" y="3" width="1" height="1" fill="#306230"/><rect x="10" y="3" width="1" height="1" fill="#306230"/><rect x="11" y="3" width="1" height="1" fill="#306230"/><rect x="12" y="3" width="1" height="1" fill="#306230"/><rect x="13" y="3" width="1" height="1" fill="#306230"/><rect x="14" y="3" width="1" height="1" fill="#306230"/><rect x="15" y="3" width="1" height="1" fill="#0f380f"/><rect x="0" y="4" width="1" height="1" fill="#0f380f"/><rect x="1" y="4" width="1" height="1" fill="#306230"/><rect x="2" y="4" width="1" height="1" fill="#8bac0f"/><rect x="3" y="4" width="1" height="1" fill="#306230"/><rect x="4" y="4" width="1" height="1" fill="#306230"/><rect x="5" y="4" width="1" height="1" fill="#306230"/><rect x="6" y="4" width="1" height="1" fill="#306230"/><rect x="7" y="4" width="1" height="1" fill="#306230"/><rect x="8" y="4" width="1" height="1" fill="#306230"/><rect x="9" y="4" width="1" height="1" fill="#306230"/><rect x="10" y="4" width="1" height="1" fill="#306230"/><rect x="11" y="4" width="1" height="1" fill="#306230"/><rect x="12" y="4" width="1" height="1" fill="#306230"/><rect x="13" y="4" width="1" height="1" fill="#306230"/><rect x="14" y="4" width="1" height="1" fill="#306230"/><rect x="15" y="4" width="1" height="1" fill="#0f380f"/><rect x="0" y="5" width="1" height="1" fill="#0f380f"/><rect x="1" y="5" width="1" height="1" fill="#306230"/><rect x="2" y="5" width="1" height="1" fill="#306230"/><rect x="3" y="5" width="1" height="1" fill="#306230"/><rect x="4" y="5" width="1" height="1" fill="#306230"/><rect x="5" y="5" width="1" height="1" fill="#306230"/><rect x="6" y="5" width="1" height="1" fill="#306230"/><rect x="7" y="5" width="1" height="1" fill="#306230"/><rect x="8" y="5" width="1" height="1" fill="#306230"/><rect x="9" y="5" width="1" height="1" fill="#306230"/><rect x="10" y="5" width="1" height="1" fill="#306230"/><rect x="11" y="5" width="1" height="1" fill="#306230"/><rect x="12" y="5" width="1" height="1" fill="#306230"/><rect x="13" y="5" width="1" height="1" fill="#306230"/><rect x="14" y="5" width="1" height="1" fill="#306230"/><rect x="15" y="5" width="1" height="1" fill="#0f380f"/><rect x="0" y="6" width="1" height="1" fill="#0f380f"/><rect x="1" y="6" width="1" height="1" fill="#306230"/><rect x="2" y="6" width="1" height="1" fill="#306230"/><rect x="3" y="6" width="1" height="1" fill="#306230"/><rect x="4" y="6" width="1" height="1" fill="#306230"/><rect x="5" y="6" width="1" height="1" fill="#306230"/><rect x="6" y="6" width="1" height="1" fill="#306230"/><rect x="7" y="6" width="1" height="1" fill="#306230"/><rect x="8" y="6" width="1" height="1" fill="#306230"/><rect x="9" y="6" width="1" height="1" fill="#306230"/><rect x="10" y="6" width="1" height="1" fill="#306230"/><rect x="11" y="6" width="1" height="1" fill="#306230"/><rect x="12" y="6" width="1" height="1" fill="#306230"/><rect x="13" y="6" width="1" height="1" fill="#306230"/><rect x="14" y="6" width="1" height="1" fill="#306230"/><rect x="15" y="6" width="1" height="1" fill="#0f380f"/><rect x="1" y="7" width="1" height="1" fill="#0f380f"/><rect x="2" y="7" width="1" height="1" fill="#306230"/><rect x="3" y="7" width="1" height="1" fill="#306230"/><rect x="4" y="7" width="1" height="1" fill="#306230"/><rect x="5" y="7" width="1" height="1" fill="#306230"/><rect x="6" y="7" width="1" height="1" fill="#306230"/><rect x="7" y="7" width="1" height="1" fill="#306230"/><rect x="8" y="7" width="1" height="1" fill="#306230"/><rect x="9" y="7" width="1" height="1" fill="#306230"/><rect x="10" y="7" width="1" height="1" fill="#306230"/><rect x="11" y="7" width="1" height="1" fill="#306230"/><rect x="12" y="7" width="1" height="1" fill="#306230"/><rect x="13" y="7" width="1" height="1" fill="#306230"/><rect x="14" y="7" width="1" height="1" fill="#0f380f"/><rect x="2" y="8" width="1" height="1" fill="#0f380f"/><rect x="3" y="8" width="1" height="1" fill="#306230"/><rect x="4" y="8" width="1" height="1" fill="#306230"/><rect x="5" y="8" width="1" height="1" fill="#306230"/><rect x="6" y="8" width="1" height="1" fill="#306230"/><rect x="7" y="8" width="1" height="1" fill="#306230"/><rect x="8" y="8" width="1" height="1" fill="#306230"/><rect x="9" y="8" width="1" height="1" fill="#306230"/><rect x="10" y="8" width="1" height="1" fill="#306230"/><rect x="11" y="8" width="1" height="1" fill="#306230"/><rect x="12" y="8" width="1" height="1" fill="#306230"/><rect x="13" y="8" width="1" height="1" fill="#0f380f"/><rect x="3" y="9" width="1" height="1" fill="#0f380f"/><rect x="4" y="9" width="1" height="1" fill="#306230"/><rect x="5" y="9" width="1" height="1" fill="#306230"/><rect x="6" y="9" width="1" height="1" fill="#306230"/><rect x="7" y="9" width="1" height="1" fill="#306230"/><rect x="8" y="9" width="1" height="1" fill="#306230"/><rect x="9" y="9" width="1" height="1" fill="#306230"/><rect x="10" y="9" width="1" height="1" fill="#306230"/><rect x="11" y="9" width="1" height="1" fill="#306230"/><rect x="12" y="9" width="1" height="1" fill="#0f380f"/><rect x="4" y="10" width="1" height="1" fill="#0f380f"/><rect x="5" y="10" width="1" height="1" fill="#306230"/><rect x="6" y="10" width="1" height="1" fill="#306230"/><rect x="7" y="10" width="1" height="1" fill="#306230"/><rect x="8" y="10" width="1" height="1" fill="#306230"/><rect x="9" y="10" width="1" height="1" fill="#306230"/><rect x="10" y="10" width="1" height="1" fill="#306230"/><rect x="11" y="10" width="1" height="1" fill="#0f380f"/><rect x="5" y="11" width="1" height="1" fill="#0f380f"/><rect x="6" y="11" width="1" height="1" fill="#306230"/><rect x="7" y="11" width="1" height="1" fill="#306230"/><rect x="8" y="11" width="1" height="1" fill="#306230"/><rect x="9" y="11" width="1" height="1" fill="#306230"/><rect x="10" y="11" width="1" height="1" fill="#0f380f"/><rect x="6" y="12" width="1" height="1" fill="#0f380f"/><rect x="7" y="12" width="1" height="1" fill="#306230"/><rect x="8" y="12" width="1" height="1" fill="#306230"/><rect x="9" y="12" width="1" height="1" fill="#0f380f"/><rect x="7" y="13" width="1" height="1" fill="#0f380f"/><rect x="8" y="13" width="1" height="1" fill="#0f380f"/></svg>
+        <h1 id="t">Nuestro Cielo Wrapped</h1>
+        <p class="sub" id="s">Jesús y Laura · 2024–2026</p>
+        <div class="press" id="p">CARGANDO...</div>
+      </div>
+    </div>
+    <div class="controls"><div class="dpad"></div><div class="ab"><span>B</span><span>A</span></div></div>
+    <div class="startsel"><div><b></b>SELECT</div><div class="st"><b></b>START</div></div>
+  </div>
+  <div class="hint" id="h">&#9835; Con m&uacute;sica: sube el volumen</div>
+</div>
+<button id="mute" aria-label="Silenciar m&uacute;sica" title="M&uacute;sica"></button>
+<iframe id="app" title="Nuestro Cielo Wrapped" hidden></iframe>
+<script src="music.js?v=202612061452"></script>
+<script>
+(function () {
+  'use strict';
+  var boot = document.getElementById('boot'), press = document.getElementById('p'), frame = document.getElementById('app'), muteBtn = document.getElementById('mute');
+  var ICON_ON = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="3" width="2" height="4"/><rect x="3" y="2" width="1" height="6"/><rect x="4" y="1" width="1" height="8"/><rect x="6" y="3" width="1" height="4"/><rect x="8" y="2" width="1" height="6"/></svg>';
+  var ICON_OFF = '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="3" width="2" height="4"/><rect x="3" y="2" width="1" height="6"/><rect x="4" y="1" width="1" height="8"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="2"/><rect x="8" y="3" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/></svg>';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { return null; } }
+  var muted = store('premios_mute') === '1';
+  function paintMute() { muteBtn.innerHTML = muted ? ICON_OFF : ICON_ON; muteBtn.setAttribute('aria-label', muted ? 'Activar música' : 'Silenciar música'); muteBtn.setAttribute('aria-pressed', String(muted)); }
+  paintMute();
+
+  function fail(msg) { boot.classList.add('err'); press.textContent = msg; document.getElementById('h').textContent = 'Pídele el enlace completo a quien te lo pasó.'; }
+
+  // Clave en el fragmento: #CLAVE o #CLAVE/seccion. El fragmento nunca se envía al servidor.
+  var frag = location.hash.replace(/^#/, ''), cut = frag.indexOf('/');
+  var keyStr = cut >= 0 ? frag.slice(0, cut) : frag, section = cut >= 0 ? frag.slice(cut + 1) : '';
+  function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+
+  var html = null, ready = false, started = false, revealed = false;
+  async function load() {
+    if (!/^[A-Za-z0-9_-]{43}$/.test(keyStr)) throw new Error('nokey');
+    if (!window.crypto || !crypto.subtle) throw new Error('nocrypto');
+    var res = await fetch('app.bin?v=202612061452', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('fetch');
+    var buf = new Uint8Array(await res.arrayBuffer());
+    var key = await crypto.subtle.importKey('raw', b64u(keyStr), 'AES-GCM', false, ['decrypt']);
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(1, 13) }, key, buf.slice(13));
+    if (buf[0] & 1) plain = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    return new TextDecoder().decode(plain);
+  }
+  load().then(function (h) {
+    html = h; ready = true; boot.classList.add('ready');
+    press.textContent = 'PULSA START';
+    if (started) reveal();
+  }).catch(function (e) {
+    console.error(e);
+    fail(e && e.message === 'nokey' ? 'ENLACE INCOMPLETO' : e && e.message === 'fetch' ? 'SIN CONEXIÓN' : 'ENLACE NO VÁLIDO');
+  });
+
+  function reveal() {
+    if (revealed) return; revealed = true;
+    // Blob URL (no srcdoc): asi los enlaces internos tipo #seccion navegan dentro de la propia app
+    var url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    frame.hidden = false;
+    frame.addEventListener('load', function () {
+      try { var t = frame.contentDocument.title; if (t) document.title = t; } catch (_) {}
+      frame.classList.add('on');
+      boot.classList.add('off');
+      setTimeout(function () { boot.remove(); }, 500);
+      muteBtn.classList.add('show');
+      try { frame.contentWindow.focus(); } catch (_) {}
+    }, { once: true });
+    frame.src = url + (section ? '#' + section.replace(/[^\w-]/g, '') : '');
+  }
+
+  function start(ev) {
+    if (started || boot.classList.contains('err')) return;
+    if (ev && ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ') return;
+    started = true;
+    press.textContent = ready ? 'PULSA START' : 'CARGANDO...';
+    if (!muted && window.ChipMusic) { try { ChipMusic.start(); } catch (e) { console.warn(e); } }
+    setTimeout(function () { if (ready) reveal(); }, muted ? 120 : 650);
+  }
+  boot.addEventListener('click', start);
+  boot.addEventListener('keydown', start);
+
+  muteBtn.addEventListener('click', function () {
+    muted = !muted; store('premios_mute', muted ? '1' : '0'); paintMute();
+    if (!window.ChipMusic) return;
+    if (muted) ChipMusic.stop(); else ChipMusic.start();
+  });
+})();
+</script>
+</body>
+</html>
